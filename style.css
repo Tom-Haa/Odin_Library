@@ -1,0 +1,9 @@
+
+:root {
+    /* ===== Dark Neutral Base ===== */
+    --bg: #0e0f11;
+    }
+
+body {
+    background-color:var(--bg) ;
+}
