@@ -1,9 +1,265 @@
-
 :root {
-    /* ===== Dark Neutral Base ===== */
-    --bg: #0e0f11;
-    }
+    /* Base */
+    --bg: #0b0c0f;
+    --panel: #12141a;
+    --panel-2: #0f1116;
+
+    --text: #e9eef5;
+    --muted: #aab4c0;
+
+    /* Lines */
+    --border: #202734;
+    --border-strong: #2d3747;
+
+    /* Accent */
+    --accent: #8fb2ff;
+
+    /* Status colors (subtle) */
+    --read-bg: rgba(70, 180, 120, 0.12);
+    --read-border: rgba(70, 180, 120, 0.35);
+
+    --unread-bg: rgba(240, 170, 90, 0.12);
+    --unread-border: rgba(240, 170, 90, 0.35);
+
+    /* Spacing */
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --gap: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
 
 body {
-    background-color:var(--bg) ;
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+
+    background:
+        radial-gradient(1200px 600px at 50% -200px,
+            rgba(255, 255, 255, 0.06),
+            transparent 60%),
+        linear-gradient(180deg,
+            #0d0f16 0%,
+            #0c0f14 40%,
+            #0b0c0f 100%);
+
+    /* "cleaner" system font stack */
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Use more of the page */
+.page {
+    width: min(1400px, 96vw);
+    margin: 0 auto;
+    padding: 34px 18px 60px;
+}
+
+/* ===== Header (bigger, no border) ===== */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 4px;
+    margin-bottom: 150px;
+
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: 0.2px;
+}
+
+/* Add Book button (white) */
+#addBookBtn {
+    background: #ffffff;
+    color: #0b0c0f;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+
+    padding: 10px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#addBookBtn:hover {
+    border-color: #ffffff;
+}
+
+/* ===== Grid ===== */
+.bookCards {
+    display: grid;
+    gap: var(--gap);
+
+    /* use more width; adjust columns via breakpoints */
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.book-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 1300px) {
+    .bookCards {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 1050px) {
+    .bookCards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .bookCards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .bookCards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Book card ===== */
+.book-card {
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+    border-radius: var(--radius-lg);
+    padding: 18px 18px 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    transition:
+        border-color 0.3s ease,
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-card:hover {
+    border-color: var(--border-strong);
+}
+
+/* Title */
+.book-card h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 650;
+}
+
+/* Meta */
+.book-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+/* Buttons */
+.book-card button {
+    border: 1px solid var(--border-strong);
+    background: var(--panel-2);
+    color: var(--text);
+    padding: 9px 10px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+
+.book-card button:hover {
+    border-color: var(--accent);
+}
+
+/* Make status button look like a pill, keep remove full width */
+.book-card button.status {
+    align-self: flex-start;
+    border-radius: 999px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Subtle colored states */
+.book-card button.status.read {
+    background: var(--read-bg);
+    border-color: var(--read-border);
+}
+
+.book-card button.status.unread {
+    background: var(--unread-bg);
+    border-color: var(--unread-border);
+}
+
+/* Remove button full width */
+.book-card button.remove {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* ===== Dialog ===== */
+#bookDialog {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    color: var(--text);
+    padding: 16px;
+    width: min(520px, 92vw);
+}
+
+#bookDialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+#bookForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#bookForm label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#bookForm input {
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    padding: 10px 10px;
+    border-radius: var(--radius-md);
+}
+
+#bookForm input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+#bookForm menu {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding: 0;
+    margin: 8px 0 0;
+}
+
+#bookForm button {
+    border: 1px solid var(--border-strong);
+    background: var(--panel-2);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+
+#bookForm button:hover {
+    border-color: var(--accent);
 }
