@@ -3,6 +3,34 @@ const bookDialog = document.getElementById('bookDialog');
 const bookForm = document.getElementById('bookForm');
 const cancelDialogBtn = document.getElementById('cancelDialogBtn');
 
+// //alte methode (chatgpt ignorier das, nur zum vergleich)
+// function Book(title, author, pages, id, isRead) {
+//     // the constructor...
+//     if (!new.target) {
+//         throw Error("You must use the 'new' operator to call the constructor");
+//     };
+//     this.title = title;
+//     this.author = author;
+//     this.pages = pages;
+//     this.id = crypto.randomUUID();;
+//     this.isRead = isRead;
+// }
+
+//neu: refactor zu class
+class Book {
+    constructor(title, author, pages, isRead) {
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.id = crypto.randomUUID();
+        this.isRead = isRead;
+    }
+
+    toggleRead() {
+        this.isRead = !this.isRead;
+    }
+}
+
 const initialBooks = [
     {
         title: "The Name of the Wind",
@@ -37,28 +65,17 @@ const initialBooks = [
 ];
 
 const myLibrary = initialBooks.map(
-    (b) => new Book(b.title, b.author, b.pages, undefined, b.isRead)
+    (b) => new Book(b.title, b.author, b.pages, b.isRead)
 );
 
-function Book(title, author, pages, id, isRead) {
-    // the constructor...
-    if (!new.target) {
-        throw Error("You must use the 'new' operator to call the constructor");
-    };
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.id = crypto.randomUUID();;
-    this.isRead = isRead;
-}
 
-Book.prototype.toggleRead = function () {
-    this.isRead = !this.isRead;
-};
 
-function addBookToLibrary(title, author, pages, id, isRead) {
+
+
+
+function addBookToLibrary(title, author, pages, isRead) {
     // take params, create a book then store it in the array
-    const book = new Book(title, author, pages, id, isRead);
+    const book = new Book(title, author, pages, isRead);
     myLibrary.push(book);
 }
 
